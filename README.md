@@ -1,23 +1,30 @@
-File Bundler
- 
 # File Bundler CLI
- 
-## Overview
-This is a command-line interface (CLI) tool for bundling code files into a single text file. It
-is designed to help users package multiple files of various programming languages into
-one readable output.
 
-### Parameters
-- `--language <languages>`: Specify the programming languages to include (e.g., js, py).
-- `--output <output_file>`: The name of the output file where the bundled code will be saved.
-- `--note [y|n]`: Include notes in the output (default is no).
-- `--sort [y|n]`: Sort the files before bundling (default is no).
-- `--remove-empty-lines [y|n]`: Remove empty lines from the output (default is no).
-- `--author <author_name>`: Specify the author's name to include in the output.
-## Examples
-fib bundle --language js,py --output bundled.txt --note y --sort n --remove-empty-lines y --author "Sara Choen"
-## Bundling Command
-To bundle your code files, use the following command structure:
+A command-line interface (CLI) tool for bundling multiple code files into a single text file.
+
+## Prerequisites
+- **.NET 8.0 SDK** (or .NET 7.0, depending on the target framework configured in `fib.csproj`).
+
+## Setup & Usage
+1. Build the project in Visual Studio or run `dotnet build` inside the `Server/open` directory.
+2. Run the executable from the folder containing your code files:
+
 ```bash
-fib bundle --language <languages split with ","> --output <output_file> --note [y|n] --sort
-[y|n] --remove-empty-lines [y|n] --author <author_name>
+fib bundle --language <languages> --output <output_file> [options]
+
+```
+
+### Options
+
+* `-l, --language <languages>` **(Required)**: Programming languages to include, separated by commas (e.g., `js,py,java`).
+* `-o, --output <output_file>` **(Required)**: Name or path of the output file.
+* `-n, --note [y|n]`: Include source file notes in the output (default: `n`).
+* `-s, --sort [y|n]`: Sort files before bundling (default: `n`).
+* `-r, --removeEmptyLines [y|n]`: Remove empty lines from the output (default: `n`).
+* `-a, --author <author_name>`: Add the author's name to the output file.
+
+### Example
+
+```bash
+fib bundle --language java --output bundled.txt --note y --sort y --removeEmptyLines y --author "Your Name"
+```
